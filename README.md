@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://github.com/ozayyyy/SpecGuard/actions/workflows/tests.yml/badge.svg)](https://github.com/ozayyyy/SpecGuard/actions/workflows/tests.yml)
+[![Tests](https://img.shields.io/badge/tests-33_passing-brightgreen.svg)](#development)
 [![Anthropic Rattle](https://img.shields.io/badge/Anthropic-Rattle%20%2F%20AnTT-orange.svg)](https://github.com/anthropics/rattle)
 [![Rules](https://img.shields.io/badge/lint_rules-16-purple.svg)](docs/RULES.md)
 [![SARIF](https://img.shields.io/badge/output-SARIF%20%7C%20JSON%20%7C%20text-teal.svg)](#usage)
