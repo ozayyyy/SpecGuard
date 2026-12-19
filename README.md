@@ -1,9 +1,16 @@
-# SpecGuard — Rattle Contract Linter for Misleading & Vacuous Contracts in Anthropic Rattle / AnTT
+# SpecGuard: Rattle Contract Linter for Misleading & Vacuous Contracts in Anthropic Rattle / AnTT
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Tests](https://github.com/ozayyyy/SpecGuard/actions/workflows/tests.yml/badge.svg)](https://github.com/ozayyyy/SpecGuard/actions/workflows/tests.yml)
+[![Anthropic Rattle](https://img.shields.io/badge/Anthropic-Rattle%20%2F%20AnTT-orange.svg)](https://github.com/anthropics/rattle)
+[![Rules](https://img.shields.io/badge/lint_rules-16-purple.svg)](docs/RULES.md)
+[![SARIF](https://img.shields.io/badge/output-SARIF%20%7C%20JSON%20%7C%20text-teal.svg)](#usage)
 
 **SpecGuard** is a static analysis linter and spec
 checker for [Anthropic's Rattle](https://github.com/anthropics/rattle)
 programming language and the AnTT proof assistant. Rattle gives end-to-end
-formal verification of AI-written code — but a proof only proves the contract
+formal verification of AI-written code, but a proof only proves the contract
 you wrote. A misleading or vacuous specification (`ensures { result ≡ Some
 LIMIT }`, where `LIMIT` silently binds a variable and matches anything)
 passes verification while guaranteeing nothing. SpecGuard catches those
@@ -43,11 +50,11 @@ Exit code is 1 when an error-severity finding is present (configurable with
 Rattle's threat model defends against a wrong *proof*: the adversary is the
 author of `proofs/`, who may be lazy, careless, or an AI agent looking for a
 shortcut. It explicitly does **not** defend against a wrong *specification*.
-Upstream documents dozens of ways a contract reads stronger than it means —
+Upstream documents dozens of ways a contract reads stronger than it means:
 pattern binders that match anything, equality that cannot see inside a
 `Cell`, preconditions no caller can meet, partial specs that silently replace
-`#![total]` — and ships no checker for them. SpecGuard encodes that catalogue
-as 16 high-precision lint rules (RCL001–RCL016), each fixture-tested with
+`#![total]`, and ships no checker for them. SpecGuard encodes that catalogue
+as 16 high-precision lint rules (RCL001 to RCL016), each fixture-tested with
 bad/good pairs. See [docs/RULES.md](docs/RULES.md) for every rule with
 examples.
 
@@ -65,7 +72,7 @@ unproved-module lists, the allocator's `extern` block, and 1,176
 | RCL001 | error | Pattern binder matches anything (`Some LIMIT`, `Some 1u8`, `Some 'a'`) |
 | RCL002 | warning | Vacuous `ensures` (`true` / `⊤` / `result ≡ result`) |
 | RCL003 | info | `ensures` only about `.old` state |
-| RCL004 | warning | Unsatisfiable `requires` (`⊥`, `x < x`) — empty contract |
+| RCL004 | warning | Unsatisfiable `requires` (`⊥`, `x < x`), empty contract |
 | RCL005 | error | `proved = False` in BUILD.bazel |
 | RCL006 | warning | `unproved = [...]` modules |
 | RCL007 | warning | `axioms = [...]` assumed by proofs |
@@ -76,7 +83,7 @@ unproved-module lists, the allocator's `extern` block, and 1,176
 | RCL012 | warning | Partial `spec` replacing total/never_panics marks |
 | RCL013 | warning | `specs/Allows.antt` entry naming `main` (does not limit it) |
 | RCL014 | warning | Control/bidi characters that can forge verdict output |
-| RCL015 | warning | Tab before `--` in AnTT (not a comment — text is code) |
+| RCL015 | warning | Tab before `--` in AnTT (not a comment, text is code) |
 | RCL016 | warning | Closure `spec` clause inside a macro invocation (may be dropped) |
 
 Full explanations and bad/good examples: [docs/RULES.md](docs/RULES.md).
@@ -108,7 +115,7 @@ ensures { result ≡ Some LIMIT }  // rattle-contract-linter: ignore RCL001
 Run SpecGuard over the crate, then read every flagged clause against
 [docs/RULES.md](docs/RULES.md). For a program-level guarantee, upstream also
 recommends restating the claim yourself in AnTT and proving it equals
-`main-guarantee` by `refl` — no linter replaces that.
+`main-guarantee` by `refl`. No linter replaces that.
 
 ### Does SpecGuard verify Rattle proofs or replace the Rattle compiler?
 
@@ -145,6 +152,11 @@ Anthropic. Rattle and AnTT are Anthropic's open-source research preview
   function signature whose clause uses `≡`; some hits are benign.
 - `#[unconfined]` (RCL008) is common inside std internals; use `--rules` or
   `--exclude` to scope it to your own crates.
+
+## Related Rattle and AnTT tools
+
+- [Rattle-Attest](https://github.com/ozayyyy/Rattle-Attest): audit the verdict axioms and trust base of a verified Rattle program in CI.
+- [AnTT Lemma Search](https://github.com/ozayyyy/AnTT-lemma-search): search AnTT and Mathlib theorems by name and type.
 
 ## Development
 
