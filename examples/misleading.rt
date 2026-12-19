@@ -1,0 +1,12 @@
+// Synthetic demo: contracts that read stronger than they mean.
+pub fn limit() -> Option<usize>
+    ensures { result ≡ Some LIMIT }
+{
+    Some(999)
+}
+
+pub fn checked(x: &mut u8)
+    requires { x.new ≡ 1 }
+    ensures { true }
+{
+}

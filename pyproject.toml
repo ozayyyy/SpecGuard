@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rattle-contract-linter"
+version = "0.1.0"
+description = "Rattle Contract Linter (SpecGuard): lint misleading and vacuous contracts in Anthropic Rattle / AnTT formal verification code"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+keywords = ["rattle", "antt", "anthropic", "formal-verification", "linter",
+            "contract", "specification", "static-analysis", "proof-assistant"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+]
+
+[project.scripts]
+rattle-contract-linter = "rattle_contract_linter.cli:main"
+specguard = "rattle_contract_linter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ozayyyy/SpecGuard"
+Upstream = "https://github.com/anthropics/rattle"
+
+[tool.setuptools.packages.find]
+where = ["src"]

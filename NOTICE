@@ -1,0 +1,11 @@
+Rattle Contract Linter (SpecGuard)
+Copyright 2026 the rattle-contract-linter contributors
+
+Licensed under the Apache License, Version 2.0.
+
+This is an independent community tool. It is not affiliated with, endorsed
+by, or sponsored by Anthropic. "Rattle" and "AnTT" refer to the open-source
+research preview at https://github.com/anthropics/rattle (Apache-2.0),
+pinned here at commit 3237c149. Rule explanations paraphrase upstream's
+threat-model documentation; all test fixtures in this repository are
+synthetic and written for this project.
